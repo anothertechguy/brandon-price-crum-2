@@ -315,8 +315,11 @@ function HomePage() {
               </ul>
             </div>
             <div className="relative mx-auto">
+              {/* Was navy-seated-smiling, the same shot already used two
+                  sections up in the media feature grid. The dark backdrop
+                  also plays better against this section's own dark gradient. */}
               <div className="relative photo-pop aspect-[3/4] w-64 rotate-3">
-                <Photo id="navy-seated-smiling" alt="" sizes="256px" />
+                <Photo id="blue-dark-backdrop" alt="" sizes="256px" />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/40 mix-blend-overlay" />
               </div>
             </div>

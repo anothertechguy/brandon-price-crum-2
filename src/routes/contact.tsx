@@ -142,10 +142,12 @@ function ContactPage() {
                 </ul>
               </div>
 
+              {/* Was gray-leaning, already used twice on the About values
+                  gallery — this page gets its own portrait instead. */}
               <div className="mt-10 relative max-w-xs">
                 <div className="absolute -inset-6 gradient-halo blur-2xl opacity-70 -z-10" />
                 <div className="photo-pop aspect-[3/4]">
-                  <Photo id="gray-leaning" sizes="320px" />
+                  <Photo id="navy-seated-serious" sizes="320px" />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30 mix-blend-overlay" />
                 </div>
               </div>

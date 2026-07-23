@@ -300,7 +300,9 @@ export const mediaFeatures = [
     dek: "Representing four of the seven surviving children, Price-Crum discusses rule enforcement and emergency planning.",
     date: "September 2025",
     href: "https://www.wsfa.com/2025/09/11/atv-crash-that-killed-mom-dad-injured-7-children-couldve-been-prevented-attorney-says/",
-    photo: "navy-headshot",
+    // Was navy-headshot, same photo as the media page's own hero portrait —
+    // the two sat side by side on that page and read as one shot reused.
+    photo: "navy-ottoman",
   },
 ] as const;
 
