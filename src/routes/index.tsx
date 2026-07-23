@@ -65,10 +65,13 @@ function Hero() {
               {site.firmShort} <span className="mx-2 text-slate-4">/</span> Alabama &amp; Georgia
             </p>
 
-            <h1 className="display mt-6 text-[clamp(2.75rem,7vw,5.25rem)] text-ink">
-              Standing in the gap between a wrong
-              <br className="hidden sm:block" /> and{" "}
-              <em className="italic text-brand">a remedy.</em>
+            {/*
+              No forced line break here. Archivo is far wider than the serif
+              this variant replaced, so a hard break after "wrong" stranded it
+              on a line of its own — the copy is left to wrap naturally instead.
+            */}
+            <h1 className="display mt-6 max-w-[16ch] text-[clamp(2.5rem,5.6vw,4.25rem)] text-balance text-ink">
+              Standing in the gap between a wrong and <em className="display-accent">a remedy.</em>
             </h1>
 
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
@@ -211,7 +214,7 @@ function Thesis() {
     <Section tone="paper" className="border-y border-line py-20 lg:py-28">
       <Container>
         <figure className="mx-auto max-w-4xl text-center">
-          <blockquote className="display text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.2] text-ink">
+          <blockquote className="quote text-[clamp(1.5rem,3.2vw,2.5rem)] text-ink">
             &ldquo;{quotes.gap.text}&rdquo;
           </blockquote>
           <figcaption className="label-xs mt-8 text-slate-2">

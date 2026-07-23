@@ -47,8 +47,8 @@ function MediaHero() {
         <div className="grid items-end gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           <div className="animate-rise">
             <p className="eyebrow">Media &amp; press</p>
-            <h1 className="display mt-6 text-[clamp(2.75rem,7vw,5.25rem)] text-ink">
-              On the <em className="italic text-brand">record.</em>
+            <h1 className="display mt-6 text-[clamp(2.5rem,5.6vw,4.25rem)] text-ink">
+              On the <em className="display-accent">record.</em>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
               Brandon has spoken with press on personal injury and civil rights matters, trial

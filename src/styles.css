@@ -8,9 +8,9 @@
  * requested. Serving the woff2 files from our own origin removes both and lets
  * them be preloaded alongside the CSS.
  *
- * Inter ships as a variable font, so one file covers 400-700. Subsets keep
- * their original unicode-range: latin-ext is only fetched if a page actually
- * uses a character from it.
+ * Archivo (display) and Inter (text) both ship as variable fonts, so one file
+ * per subset covers the whole weight range. Subsets keep their original
+ * unicode-range: latin-ext is only fetched if a page uses a character from it.
  */
 
 @font-face {
@@ -37,45 +37,22 @@
 }
 
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/instrument-serif-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/instrument-serif-italic-latin-ext.woff2") format("woff2");
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
@@ -83,49 +60,50 @@
 }
 
 /*
- * Brandon Price-Crum — personal brand system.
+ * Brandon Price-Crum — bold variant.
  *
- * Palette is derived from Serious Injury Law Group's own mark (#0096D6) and a
- * slate-navy ramp pulled from the firm's site, so his personal site and the
- * firm read as one family. Type pairs an editorial serif for display with Inter
- * for everything functional: authority without stiffness.
+ * This is the high-contrast counterpart to the editorial build: electric blue
+ * on generous white, heavy grotesque display type, soft-rounded geometry.
+ * Where the editorial version whispers, this one is built to convert — bigger
+ * calls to action, louder credential treatment, more air between blocks.
  *
- * Restraint is deliberate. Glow, gradient text, and bobbing photos read as
- * startup landing page; hairlines, deep navy, and generous white read as
- * counsel worth hiring.
+ * The copy is deliberately identical across both variants. The only thing under
+ * test here is the design, so every factual claim stays exactly as sourced in
+ * src/content/site.ts and CONTENT-SOURCES.md.
  */
 
 @theme {
-  --color-brand: oklch(0.639 0.141 237.6); /* #0096D6 — firm blue */
-  --color-brand-bright: oklch(0.705 0.134 232.5); /* #29ADE5 */
-  --color-brand-deep: oklch(0.5 0.13 243);
-  --color-brand-ink: oklch(0.34 0.09 245);
+  /* Electric blue — pushed brighter and bluer than the firm's cyan mark. */
+  --color-brand: oklch(0.6 0.24 258);
+  --color-brand-bright: oklch(0.7 0.19 254);
+  --color-brand-deep: oklch(0.5 0.22 260);
+  --color-brand-ink: oklch(0.32 0.14 262);
 
-  /* Slate-navy ramp */
-  --color-ink: oklch(0.216 0.031 243);
-  --color-ink-soft: oklch(0.338 0.034 238.9); /* #273A47 */
-  --color-slate-1: oklch(0.472 0.041 238.5); /* #465F70 */
-  --color-slate-2: oklch(0.544 0.054 237.1); /* #51758C */
-  --color-slate-3: oklch(0.657 0.033 235.9); /* #7F95A3 */
-  --color-slate-4: oklch(0.743 0.03 238.4); /* #9BAFBD */
-  --color-slate-5: oklch(0.836 0.022 235.1); /* #BCCCD6 */
-  --color-slate-6: oklch(0.91 0.016 239.1); /* #D8E3EB */
+  /* Cool neutral ramp */
+  --color-ink: oklch(0.16 0.04 255);
+  --color-ink-soft: oklch(0.3 0.04 255);
+  --color-slate-1: oklch(0.44 0.035 255);
+  --color-slate-2: oklch(0.53 0.032 255);
+  --color-slate-3: oklch(0.64 0.028 253);
+  --color-slate-4: oklch(0.74 0.024 251);
+  --color-slate-5: oklch(0.85 0.018 250);
+  --color-slate-6: oklch(0.92 0.014 249);
 
   /* Blue tints */
-  --color-tint-1: oklch(0.988 0.007 233.6); /* #F7FCFF */
-  --color-tint-2: oklch(0.952 0.03 226); /* #DBF4FF */
-  --color-tint-3: oklch(0.922 0.051 225.2); /* #C2EDFF */
+  --color-tint-1: oklch(0.982 0.012 250);
+  --color-tint-2: oklch(0.945 0.045 252);
+  --color-tint-3: oklch(0.9 0.075 254);
 
   --color-paper: oklch(1 0 0);
-  --color-background: oklch(0.993 0.003 240);
-  --color-foreground: oklch(0.216 0.031 243);
-  --color-muted: oklch(0.472 0.041 238.5);
-  --color-line: oklch(0.91 0.016 239.1);
+  --color-background: oklch(0.995 0.003 240);
+  --color-foreground: oklch(0.16 0.04 255);
+  --color-muted: oklch(0.47 0.033 255);
+  --color-line: oklch(0.915 0.015 250);
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-card: 0.5rem;
+  --radius-card: 1rem;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -187,22 +165,46 @@
 
 /* ---------------------------------------------------------------- type ---- */
 
-/** Oversized editorial serif. Line-height tightens as the size grows. */
+/**
+ * Heavy grotesque display. Extra-bold and tightly tracked so large headlines
+ * read as a solid block of type rather than a line of words.
+ */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/**
+ * The accented fragment inside a headline. The editorial build italicises a
+ * serif here; this one keeps the same weight and switches to electric blue,
+ * so emphasis comes from colour rather than contrast in the letterforms.
+ */
+@utility display-accent {
+  color: var(--color-brand);
+  font-style: normal;
 }
 
 /** Wide-tracked uppercase micro-label that sits above a heading. */
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--color-brand-deep);
+  letter-spacing: 0.18em;
+  color: var(--color-brand);
+}
+
+/**
+ * Quotations. Deliberately lighter than `display`: at 800 weight a pull quote
+ * competes with the headline above it and stops reading as someone speaking.
+ */
+@utility quote {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 @utility label-xs {
@@ -235,15 +237,27 @@
   border-radius: var(--radius-card);
 }
 
-/** Frame used for every portrait: hairline, soft lift, no candy glow. */
+/** Frame used for every portrait: rounded, lifted, cool-shadowed. */
 @utility frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: calc(var(--radius-card) + 0.5rem);
   background: var(--color-slate-6);
   box-shadow:
-    0 1px 2px oklch(0.216 0.031 243 / 0.06),
-    0 18px 40px -24px oklch(0.216 0.031 243 / 0.35);
+    0 2px 4px oklch(0.16 0.04 255 / 0.05),
+    0 30px 60px -28px oklch(0.16 0.04 255 / 0.4);
+}
+
+/** Pill used for standalone credential and status chips. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  box-shadow: 0 1px 2px oklch(0.16 0.04 255 / 0.04);
 }
 
 /* -------------------------------------------------------------- buttons ---- */
@@ -255,9 +269,10 @@
   gap: 0.5rem;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 0.875rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1.0625rem 2rem;
   border-radius: 999px;
   border: 1px solid transparent;
   transition:
@@ -273,29 +288,37 @@
   }
 }
 
+/*
+ * The primary action is electric blue in this variant rather than ink — the
+ * whole point of the bold direction is that the next step is unmissable.
+ */
 @utility btn-primary {
-  background: var(--color-ink);
+  background: var(--color-brand);
   color: white;
+  box-shadow: 0 10px 24px -12px oklch(0.6 0.24 258 / 0.85);
   &:hover {
     background: var(--color-brand-deep);
+    box-shadow: 0 14px 28px -12px oklch(0.6 0.24 258 / 0.95);
   }
 }
 
 @utility btn-brand {
   background: var(--color-brand);
   color: white;
+  box-shadow: 0 10px 24px -12px oklch(0.6 0.24 258 / 0.85);
   &:hover {
     background: var(--color-brand-deep);
+    box-shadow: 0 14px 28px -12px oklch(0.6 0.24 258 / 0.95);
   }
 }
 
 @utility btn-outline {
-  background: transparent;
+  background: var(--color-paper);
   color: var(--color-ink);
   border-color: var(--color-slate-5);
   &:hover {
-    border-color: var(--color-ink);
-    background: var(--color-paper);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
   }
 }
 

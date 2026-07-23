@@ -96,7 +96,7 @@ export const Route = createRootRoute({
         rel: "preload",
         as: "font",
         type: "font/woff2",
-        href: asset("/fonts/instrument-serif-latin.woff2"),
+        href: asset("/fonts/archivo-latin.woff2"),
         crossOrigin: "anonymous" as const,
       },
     ],
