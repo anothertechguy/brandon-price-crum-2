@@ -15,6 +15,18 @@ export type Photo = {
 };
 
 export const photos = {
+  "blue-dark-backdrop": {
+    width: 1067,
+    height: 1600,
+    alt: "Brandon Price-Crum in a blue pinstripe suit against a dark backdrop, hands in pockets, smiling",
+    position: "50% 22%",
+    src: "/photos/blue-dark-backdrop-1067.jpg",
+    avif: "/photos/blue-dark-backdrop-480.avif 480w, /photos/blue-dark-backdrop-768.avif 768w, /photos/blue-dark-backdrop-1067.avif 1067w",
+    webp: "/photos/blue-dark-backdrop-480.webp 480w, /photos/blue-dark-backdrop-768.webp 768w, /photos/blue-dark-backdrop-1067.webp 1067w",
+    jpg: "/photos/blue-dark-backdrop-480.jpg 480w, /photos/blue-dark-backdrop-768.jpg 768w, /photos/blue-dark-backdrop-1067.jpg 1067w",
+    placeholder:
+      "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAB4APxl+slKsqCSisBgIAZAjCUAZEwId+MD2BaV/qn2AAP7uhLqXd9LvN4U7KX0TjXSqIyq3Vv12Q0dk3Nwjzzb1aywAAAA=",
+  },
   "blue-standing": {
     width: 1067,
     height: 1600,
@@ -50,6 +62,30 @@ export const photos = {
     jpg: "/photos/desk-standing-480.jpg 480w, /photos/desk-standing-768.jpg 768w, /photos/desk-standing-1080.jpg 1080w, /photos/desk-standing-1440.jpg 1440w",
     placeholder:
       "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAA4APxl2slCspySisAgBkCMJZQAAUlnX1OkW7pumNgAAzUVSEpuTBHdhyJfx08T2fXLqHAOa17mohd0p6oAA",
+  },
+  "desk-writing-wide": {
+    width: 1600,
+    height: 1067,
+    alt: "Brandon Price-Crum working at his office desk, framed by his nameplate, a statue of Lady Justice and a portrait of Dr. Martin Luther King Jr.",
+    position: "50% 45%",
+    src: "/photos/desk-writing-wide-1440.jpg",
+    avif: "/photos/desk-writing-wide-480.avif 480w, /photos/desk-writing-wide-768.avif 768w, /photos/desk-writing-wide-1080.avif 1080w, /photos/desk-writing-wide-1440.avif 1440w",
+    webp: "/photos/desk-writing-wide-480.webp 480w, /photos/desk-writing-wide-768.webp 768w, /photos/desk-writing-wide-1080.webp 1080w, /photos/desk-writing-wide-1440.webp 1440w",
+    jpg: "/photos/desk-writing-wide-480.jpg 480w, /photos/desk-writing-wide-768.jpg 768w, /photos/desk-writing-wide-1080.jpg 1080w, /photos/desk-writing-wide-1440.jpg 1440w",
+    placeholder:
+      "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoUAA0APxl2slCspySisAgBkCMJYwDE2BKnwEPofvgA+UrLI1S3xJusKYWT8UuTvVEDfxeBFhkKc/fr1OQDFhCfP0AAAA==",
+  },
+  "desk-writing": {
+    width: 1067,
+    height: 1600,
+    alt: "Brandon Price-Crum in a blue pinstripe suit at his desk, signing a document",
+    position: "50% 30%",
+    src: "/photos/desk-writing-1067.jpg",
+    avif: "/photos/desk-writing-480.avif 480w, /photos/desk-writing-768.avif 768w, /photos/desk-writing-1067.avif 1067w",
+    webp: "/photos/desk-writing-480.webp 480w, /photos/desk-writing-768.webp 768w, /photos/desk-writing-1067.webp 1067w",
+    jpg: "/photos/desk-writing-480.jpg 480w, /photos/desk-writing-768.jpg 768w, /photos/desk-writing-1067.jpg 1067w",
+    placeholder:
+      "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBQCdASoUAB4APxl6s1EsqCSisAgBkCMJaADBzBexpY9BaUSrPhwLPoINIaBbyfLp5TAA9r50ynUp3d7VJF3p717R2BgmFnx/SQ2jlMiZbtaex0ccD0aFeIiOu4bsxBhm0bNJZ24N9B++69HYuYD/kjbHHfsbKoNUPtFWOL5AAA==",
   },
   "gray-chin": {
     width: 990,
@@ -98,6 +134,18 @@ export const photos = {
     jpg: "/photos/navy-headshot-480.jpg 480w, /photos/navy-headshot-768.jpg 768w, /photos/navy-headshot-1080.jpg 1080w, /photos/navy-headshot-1136.jpg 1136w",
     placeholder:
       "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQBACdASoUABwAPwVsrFCrpiQit/qoAXAgiWcAygAcPv/McAdsyFNBBj21MktAAAC8hcFWefgVopbOF/K9CCiXepeRe8tp6KsqaqnhXUeMjXfFm2wAAA==",
+  },
+  "navy-ottoman": {
+    width: 1067,
+    height: 1600,
+    alt: "Brandon Price-Crum in a navy suit and red striped tie, seated on a leather ottoman",
+    position: "50% 20%",
+    src: "/photos/navy-ottoman-1067.jpg",
+    avif: "/photos/navy-ottoman-480.avif 480w, /photos/navy-ottoman-768.avif 768w, /photos/navy-ottoman-1067.avif 1067w",
+    webp: "/photos/navy-ottoman-480.webp 480w, /photos/navy-ottoman-768.webp 768w, /photos/navy-ottoman-1067.webp 1067w",
+    jpg: "/photos/navy-ottoman-480.jpg 480w, /photos/navy-ottoman-768.jpg 768w, /photos/navy-ottoman-1067.jpg 1067w",
+    placeholder:
+      "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASoUAB4APxl2sVCspySisAgBkCMJZwDKABuvmaSsslw1QkO3JrmpJMTacAD+y+W2aiK/aBQcsCNjrnSyKEqo4p22tyDUReoHm4g9JLdspTw4YAveoO1AAA==",
   },
   "navy-seated-serious": {
     width: 1067,

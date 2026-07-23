@@ -251,3 +251,115 @@
 @utility animate-marquee {
   animation: marquee 40s linear infinite;
 }
+
+/* ---------------------------------------------------------------------------
+ * Dimensional cards
+ *
+ * The content sections were flat white rectangles on a near-white page, which
+ * read as unfinished next to the hero. These give them a lit surface, a tinted
+ * edge and depth that responds to the pointer — depth comes from layered
+ * shadows in the brand hue rather than grey, so the whole page reads as one
+ * lighting model.
+ * ------------------------------------------------------------------------ */
+
+/* Put on a grid so children can rotate in perspective rather than just scale. */
+@utility card-deck {
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+}
+
+@utility card-3d {
+  position: relative;
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(158deg, oklch(1 0 0) 0%, oklch(0.985 0.012 250) 52%, oklch(0.96 0.03 248) 100%);
+  border: 1px solid oklch(0.9 0.035 250);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+  box-shadow:
+    /* contact shadow, then two progressively softer casts in brand blue */
+    0 1px 2px oklch(0.45 0.16 258 / 0.1),
+    0 12px 24px -12px oklch(0.45 0.18 258 / 0.28),
+    0 30px 60px -30px oklch(0.45 0.2 258 / 0.35),
+    /* top highlight + left rim, so the card looks lit from above */
+    0 1px 0 oklch(1 0 0) inset,
+    1px 0 0 oklch(1 0 0 / 0.7) inset;
+}
+
+@utility card-3d-hover {
+  &:hover {
+    transform: translateY(-10px) rotateX(3.5deg) scale(1.015);
+    border-color: oklch(0.78 0.09 252);
+    box-shadow:
+      0 2px 4px oklch(0.45 0.16 258 / 0.12),
+      0 24px 44px -16px oklch(0.5 0.2 258 / 0.36),
+      0 54px 90px -40px oklch(0.5 0.22 260 / 0.45),
+      0 0 0 1px oklch(0.7 0.14 255 / 0.28),
+      0 1px 0 oklch(1 0 0) inset,
+      1px 0 0 oklch(1 0 0 / 0.8) inset;
+  }
+}
+
+/* Electric hairline along the top edge — the card's light source. */
+@utility card-edge {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 1.25rem;
+    top: -1px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.62 0.24 258 / 0.85),
+      oklch(0.75 0.16 245 / 0.5),
+      transparent
+    );
+  }
+}
+
+/* Ambient colour pooled under a card cluster. */
+@utility deck-glow {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 12% 6% -8% 6%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      oklch(0.68 0.2 252 / 0.28),
+      transparent 70%
+    );
+    filter: blur(60px);
+    pointer-events: none;
+  }
+}
+
+@utility num-gradient {
+  background: linear-gradient(150deg, oklch(0.66 0.25 258), oklch(0.5 0.22 268) 60%, oklch(0.6 0.2 235));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Sections: a tinted mesh instead of one flat wash. */
+@utility section-mesh {
+  background-color: oklch(0.975 0.018 245);
+  background-image:
+    radial-gradient(58% 48% at 12% 0%, oklch(0.72 0.17 250 / 0.3), transparent 60%),
+    radial-gradient(46% 44% at 92% 14%, oklch(0.8 0.13 232 / 0.34), transparent 62%),
+    radial-gradient(60% 50% at 50% 104%, oklch(0.66 0.2 262 / 0.24), transparent 66%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .card-3d-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}

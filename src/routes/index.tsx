@@ -1,5 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Phone, Quote as QuoteIcon, Star } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Building2,
+  CarFront,
+  HeartPulse,
+  PackageX,
+  Phone,
+  Quote as QuoteIcon,
+  Scale,
+  Star,
+  Stethoscope,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Photo } from "@/components/photo";
 import { SiteFooter, SiteNav } from "@/components/site-nav";
@@ -33,6 +46,16 @@ export const Route = createFileRoute("/")({
  * and a "Martin Luther King Leadership Award" whose issuer could not be
  * confirmed.
  */
+/** Keyed to practiceAreas[].id — a missing key is a type error, not a blank tile. */
+const practiceIcons: Record<(typeof practiceAreas)[number]["id"], LucideIcon> = {
+  injury: CarFront,
+  "wrongful-death": HeartPulse,
+  malpractice: Stethoscope,
+  premises: Building2,
+  products: PackageX,
+  "civil-rights": Scale,
+};
+
 const marquee = [
   "TOP 40 UNDER 40 · NATIONAL BLACK LAWYERS",
   "SUPER LAWYERS RISING STARS 2022–2026",
@@ -49,7 +72,7 @@ function HomePage() {
 
       <main id="main">
         {/* HERO */}
-        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        <section className="relative isolate pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sky-tint via-background to-background" />
           <div className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-electric/20 blur-[120px] -z-10" />
           <div className="absolute top-40 -right-40 h-[420px] w-[420px] rounded-full bg-electric-soft/60 blur-[120px] -z-10" />
@@ -177,22 +200,25 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {practiceAreas.map((area) => (
-              <div
-                key={area.id}
-                className="group relative rounded-3xl border border-border bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(30,64,175,0.4)]"
-              >
-                <div className="h-1.5 w-12 rounded-full gradient-brand" />
+          <div className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 card-deck deck-glow">
+            {practiceAreas.map((area, i) => (
+              <div key={area.id} className="card-3d card-3d-hover card-edge overflow-hidden p-8">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl gradient-brand text-white shadow-lg shadow-primary/40">
+                  {(() => {
+                    const Icon = practiceIcons[area.id];
+                    return <Icon className="h-7 w-7" />;
+                  })()}
+                </div>
                 <h3 className="mt-6 font-display font-black text-2xl text-ink">{area.title}</h3>
-                <p className="mt-3 text-muted-foreground leading-relaxed">{area.blurb}</p>
+                <div className="mt-3 h-1 w-14 rounded-full gradient-brand" />
+                <p className="mt-4 text-muted-foreground leading-relaxed">{area.blurb}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* QUOTE — his words, not the site's */}
-        <section className="relative py-24 overflow-hidden">
+        <section className="relative isolate py-24 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-sky-tint via-white to-sky-tint" />
           <div className="mx-auto max-w-7xl px-5 lg:px-10 grid gap-14 lg:grid-cols-2 items-center">
             <div className="relative">
@@ -267,7 +293,11 @@ function HomePage() {
         </section>
 
         {/* LEGACY — replaces a section promoting a book that does not exist */}
-        <section className="relative overflow-hidden py-24">
+        {/* `isolate` is load-bearing on every section with a -z-10 backdrop:
+            without its own stacking context the backdrop paints behind the
+            page wrapper's opaque background and vanishes — which left this
+            section's white text on white. */}
+        <section className="relative isolate overflow-hidden py-24">
           <div className="absolute inset-0 -z-10 gradient-brand" />
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.35),transparent_50%)]" />
           <div className="mx-auto max-w-7xl px-5 lg:px-10 grid gap-12 lg:grid-cols-[1.4fr_1fr] items-center text-white">

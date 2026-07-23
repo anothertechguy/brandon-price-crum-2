@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Quote as QuoteIcon } from "lucide-react";
+import { ArrowUpRight, Award, GraduationCap, Quote as QuoteIcon, Scale, Users } from "lucide-react";
 
 import { Photo } from "@/components/photo";
 import { SiteFooter, SiteNav } from "@/components/site-nav";
@@ -37,7 +37,7 @@ function AboutPage() {
 
       <main id="main">
         {/* HERO */}
-        <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden">
+        <section className="relative isolate pt-32 lg:pt-40 pb-20 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[oklch(0.97_0.005_250)] to-background" />
           <div className="absolute top-20 right-0 h-96 w-96 rounded-full bg-electric-soft/40 blur-[110px] -z-10" />
 
@@ -71,6 +71,15 @@ function AboutPage() {
             <h2 className="mt-4 font-display font-black text-3xl lg:text-4xl text-ink leading-tight">
               Coahoma to Alabama State to FAMU Law.
             </h2>
+            {/* The column was a heading and a lot of white; the portrait gives
+                the sticky rail something to hold while the prose scrolls. */}
+            <div className="relative mt-8 max-w-xs">
+              <div className="absolute -inset-6 gradient-halo blur-2xl opacity-70 -z-10" />
+              <div className="photo-pop aspect-[3/4]">
+                <Photo id="desk-writing" alt="" sizes="(min-width: 1024px) 22vw, 60vw" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-white/20" />
+              </div>
+            </div>
           </div>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             {bio.paragraphs.map((p) => (
@@ -80,33 +89,45 @@ function AboutPage() {
         </section>
 
         {/* CREDENTIALS */}
-        <section className="relative py-24 overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-sky-tint" />
+        <section className="relative isolate py-24 overflow-hidden">
+          <div className="absolute inset-0 -z-10 section-mesh" />
           <div className="mx-auto max-w-7xl px-5 lg:px-10">
             <div className="eyebrow">Credentials</div>
             <h2 className="mt-3 text-mega text-ink text-[clamp(2.2rem,4.6vw,3.4rem)]">
               Recognition, <span className="text-electric">on the record.</span>
             </h2>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {credentials.map((c) => (
-                <div
-                  key={c.title}
-                  className="rounded-3xl border border-border bg-white p-7 shadow-[0_20px_50px_-30px_rgba(30,64,175,0.3)]"
-                >
-                  <div className="font-display font-black text-2xl text-ink">{c.title}</div>
-                  <div className="mt-1 text-sm font-semibold text-electric">{c.issuer}</div>
+            <div className="relative mt-12 grid gap-6 md:grid-cols-3 card-deck deck-glow">
+              {credentials.map((c, i) => (
+                <div key={c.title} className="card-3d card-3d-hover card-edge p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl gradient-brand text-white shadow-lg shadow-primary/35">
+                      <Award className="h-6 w-6" />
+                    </div>
+                    <span className="num-gradient font-display font-black text-3xl leading-none">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div className="mt-6 font-display font-black text-2xl text-ink leading-tight">
+                    {c.title}
+                  </div>
+                  <div className="mt-1 text-sm font-bold text-electric">{c.issuer}</div>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.detail}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              <div className="rounded-3xl border border-border bg-white p-7">
-                <div className="eyebrow">Education</div>
-                <ul className="mt-4 space-y-4">
+            <div className="relative mt-6 grid gap-6 md:grid-cols-3 card-deck">
+              <div className="card-3d card-3d-hover card-edge p-8">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-electric-soft text-electric">
+                    <GraduationCap className="h-5 w-5" />
+                  </span>
+                  <div className="eyebrow">Education</div>
+                </div>
+                <ul className="mt-5 space-y-4">
                   {education.map((e) => (
-                    <li key={e.school}>
+                    <li key={e.school} className="border-l-2 border-electric/40 pl-4">
                       <div className="font-display font-bold text-ink leading-snug">{e.degree}</div>
                       <div className="text-sm text-ink/80">{e.school}</div>
                       <div className="text-sm text-muted-foreground">{e.detail}</div>
@@ -115,24 +136,36 @@ function AboutPage() {
                 </ul>
               </div>
 
-              <div className="rounded-3xl border border-border bg-white p-7">
-                <div className="eyebrow">Bar admissions</div>
-                <ul className="mt-4 space-y-2 text-ink">
+              <div className="card-3d card-3d-hover card-edge p-8">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-electric-soft text-electric">
+                    <Scale className="h-5 w-5" />
+                  </span>
+                  <div className="eyebrow">Bar admissions</div>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {barAdmissions.map((b) => (
-                    <li key={b} className="flex items-center gap-3">
-                      <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+                    <li
+                      key={b}
+                      className="rounded-full gradient-brand px-4 py-2 text-sm font-display font-bold text-white shadow-md shadow-primary/30"
+                    >
                       {b}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-3xl border border-border bg-white p-7">
-                <div className="eyebrow">Memberships</div>
-                <ul className="mt-4 space-y-2 text-sm text-ink">
+              <div className="card-3d card-3d-hover card-edge p-8">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-electric-soft text-electric">
+                    <Users className="h-5 w-5" />
+                  </span>
+                  <div className="eyebrow">Memberships</div>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm text-ink">
                   {memberships.map((m) => (
                     <li key={m} className="flex items-start gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-electric shrink-0" />
+                      <span className="mt-1.5 h-2 w-2 rounded-full gradient-brand shrink-0" />
                       {m}
                     </li>
                   ))}
@@ -152,15 +185,18 @@ function AboutPage() {
           </h2>
 
           <div className="mt-14 grid gap-10 lg:grid-cols-[1.1fr_1fr] items-center">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="relative grid gap-5 sm:grid-cols-2 card-deck deck-glow">
               {values.map((v) => (
-                <div
-                  key={v.n}
-                  className="rounded-3xl border border-border bg-white p-7 shadow-[0_20px_50px_-30px_rgba(30,64,175,0.3)]"
-                >
-                  <div className="font-display font-black text-3xl text-electric">{v.n}</div>
-                  <div className="mt-3 font-display font-black text-xl text-ink">{v.title}</div>
-                  <p className="mt-2 text-muted-foreground leading-relaxed">{v.body}</p>
+                <div key={v.n} className="card-3d card-3d-hover card-edge overflow-hidden p-8">
+                  {/* A solid chip rather than an oversized ghost numeral — at
+                      this card width the ghost sat beside the real number and
+                      read as a doubled digit. */}
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl gradient-brand font-display font-black text-xl text-white shadow-lg shadow-primary/40">
+                    {v.n}
+                  </div>
+                  <div className="mt-5 font-display font-black text-2xl text-ink">{v.title}</div>
+                  <div className="mt-3 h-1 w-14 rounded-full gradient-brand" />
+                  <p className="mt-4 text-muted-foreground leading-relaxed">{v.body}</p>
                 </div>
               ))}
             </div>
@@ -188,17 +224,21 @@ function AboutPage() {
         </section>
 
         {/* ACCESS */}
-        <section className="relative py-24 overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-sky-tint" />
+        <section className="relative isolate py-24 overflow-hidden">
+          <div className="absolute inset-0 -z-10 section-mesh" />
           <div className="mx-auto max-w-7xl px-5 lg:px-10">
             <div className="eyebrow">How the practice works</div>
             <h2 className="mt-3 text-mega text-ink text-[clamp(2.2rem,4.6vw,3.4rem)]">
               Access, <span className="text-electric">not obstacles.</span>
             </h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {accessPoints.map((a) => (
-                <div key={a.title} className="rounded-3xl border border-border bg-white p-8">
-                  <h3 className="font-display font-black text-xl text-ink leading-snug">
+            <div className="relative mt-12 grid gap-6 md:grid-cols-3 card-deck deck-glow">
+              {accessPoints.map((a, i) => (
+                <div key={a.title} className="card-3d card-3d-hover card-edge p-8">
+                  <span className="num-gradient font-display font-black text-3xl leading-none">
+                    0{i + 1}
+                  </span>
+                  <div className="mt-4 h-1 w-14 rounded-full gradient-brand" />
+                  <h3 className="mt-5 font-display font-black text-xl text-ink leading-snug">
                     {a.title}
                   </h3>
                   <p className="mt-3 text-muted-foreground leading-relaxed">{a.body}</p>

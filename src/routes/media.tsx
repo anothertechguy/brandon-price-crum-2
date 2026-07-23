@@ -29,7 +29,7 @@ function MediaPage() {
 
       <main id="main">
         {/* HERO */}
-        <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden">
+        <section className="relative isolate pt-32 lg:pt-40 pb-20 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[oklch(0.94_0.03_255)] to-background" />
           <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[600px] rounded-full bg-electric/20 blur-[120px] -z-10" />
 
@@ -100,24 +100,33 @@ function MediaPage() {
         </section>
 
         {/* OUTLET WALL */}
-        <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-24">
-          <div className="rounded-[2rem] border border-border bg-white p-10 lg:p-14">
-            <div className="eyebrow">As featured in</div>
-            <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {pressOutlets.map((o) => (
-                <li key={o.name} className="border-l-2 border-electric/40 pl-4">
-                  <div className="font-display font-black text-lg text-ink leading-tight">
-                    {o.name}
-                  </div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground mt-1">
-                    {o.note}
-                  </div>
-                </li>
-              ))}
-            </ul>
-            {/* Outlets are set as wordmarks rather than logos: no marks were
-                licensed, and reproducing a broadcaster's real logo without
-                permission is its own problem. */}
+        <section className="relative isolate mx-auto max-w-7xl px-5 lg:px-10 pb-24">
+          <div className="relative overflow-hidden rounded-[2rem] bg-ink p-10 lg:p-14 shadow-[0_50px_100px_-40px_oklch(0.4_0.2_258/0.6)]">
+            <div className="absolute inset-0 gradient-brand opacity-90" />
+            <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_15%_0%,rgba(255,255,255,0.4),transparent_60%)]" />
+            <div className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-white/25 blur-[90px]" />
+
+            <div className="relative">
+              <div className="eyebrow !text-white/85">As featured in</div>
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {pressOutlets.map((o) => (
+                  <li
+                    key={o.name}
+                    className="rounded-2xl border border-white/25 bg-white/10 px-5 py-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 hover:border-white/50"
+                  >
+                    <div className="font-display font-black text-lg text-white leading-tight">
+                      {o.name}
+                    </div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-white/65 mt-1">
+                      {o.note}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {/* Outlets are set as wordmarks rather than logos: no marks were
+                  licensed, and reproducing a broadcaster's real logo without
+                  permission is its own problem. */}
+            </div>
           </div>
         </section>
 
@@ -152,9 +161,12 @@ function MediaPage() {
                 >
                   <Phone className="h-4 w-4" /> {contact.phone}
                 </a>
+                {/* btn-ghost paints a white background, so an override to
+                    white text needs the background cleared too or the label
+                    disappears. */}
                 <a
                   href={contact.emailHref}
-                  className="btn-ghost !border-white/50 !text-white hover:!bg-white/10"
+                  className="btn-ghost !bg-white/10 !border-white/60 !text-white backdrop-blur-sm hover:!bg-white/20 hover:!text-white hover:!border-white"
                 >
                   <Mail className="h-4 w-4" /> {contact.email}
                 </a>

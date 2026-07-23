@@ -61,7 +61,7 @@ function ContactPage() {
       <SiteNav />
 
       <main id="main">
-        <section className="relative pt-32 lg:pt-40 pb-24 overflow-hidden">
+        <section className="relative isolate pt-32 lg:pt-40 pb-24 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sky-tint to-background" />
           <div className="absolute -top-20 -left-32 h-[500px] w-[500px] rounded-full bg-electric/20 blur-[130px] -z-10" />
           <div className="absolute top-40 right-0 h-96 w-96 rounded-full bg-electric-soft/50 blur-[110px] -z-10" />

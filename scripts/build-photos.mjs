@@ -59,6 +59,22 @@ const META = {
     alt: "Brandon Price-Crum in a navy suit seated on a stool, smiling",
     position: "50% 25%",
   },
+  "desk-writing": {
+    alt: "Brandon Price-Crum in a blue pinstripe suit at his desk, signing a document",
+    position: "50% 30%",
+  },
+  "desk-writing-wide": {
+    alt: "Brandon Price-Crum working at his office desk, framed by his nameplate, a statue of Lady Justice and a portrait of Dr. Martin Luther King Jr.",
+    position: "50% 45%",
+  },
+  "navy-ottoman": {
+    alt: "Brandon Price-Crum in a navy suit and red striped tie, seated on a leather ottoman",
+    position: "50% 20%",
+  },
+  "blue-dark-backdrop": {
+    alt: "Brandon Price-Crum in a blue pinstripe suit against a dark backdrop, hands in pockets, smiling",
+    position: "50% 22%",
+  },
 };
 
 const srcSetFor = (slug, ext, widths) =>
