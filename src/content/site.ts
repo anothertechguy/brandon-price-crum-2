@@ -65,16 +65,19 @@ export const socials = [
 /** Verified credentials. Years are only shown where a source states them. */
 export const credentials = [
   {
+    id: "rising-stars",
     title: "Rising Stars",
     issuer: "Super Lawyers",
     detail: "Selected 2022–2026",
   },
   {
+    id: "top-40",
     title: "Top 40 Under 40",
     issuer: "The National Black Lawyers",
     detail: "Nationwide recognition for trial attorneys under 40",
   },
   {
+    id: "top-100",
     title: "Top 100 Trial Lawyers",
     issuer: "The National Trial Lawyers",
     detail: "Invitation-only membership",

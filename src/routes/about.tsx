@@ -1,5 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Award, GraduationCap, Quote as QuoteIcon, Scale, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  GraduationCap,
+  Medal,
+  Quote as QuoteIcon,
+  Scale,
+  TrendingUp,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Photo } from "@/components/photo";
 import { SiteFooter, SiteNav } from "@/components/site-nav";
@@ -15,6 +25,13 @@ import {
   site,
   values,
 } from "@/content/site";
+
+/** Keyed to credentials[].id — a missing key is a type error, not a blank tile. */
+const credentialIcons: Record<(typeof credentials)[number]["id"], LucideIcon> = {
+  "rising-stars": TrendingUp,
+  "top-40": Medal,
+  "top-100": Trophy,
+};
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -98,23 +115,26 @@ function AboutPage() {
             </h2>
 
             <div className="relative mt-12 grid gap-6 md:grid-cols-3 card-deck deck-glow">
-              {credentials.map((c, i) => (
-                <div key={c.title} className="card-3d card-3d-hover card-edge p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl gradient-brand text-white shadow-lg shadow-primary/35">
-                      <Award className="h-6 w-6" />
+              {credentials.map((c, i) => {
+                const Icon = credentialIcons[c.id];
+                return (
+                  <div key={c.id} className="card-3d card-3d-hover card-edge p-8">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl gradient-brand text-white shadow-lg shadow-primary/35">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <span className="num-gradient font-display font-black text-3xl leading-none">
+                        0{i + 1}
+                      </span>
                     </div>
-                    <span className="num-gradient font-display font-black text-3xl leading-none">
-                      0{i + 1}
-                    </span>
+                    <div className="mt-6 font-display font-black text-2xl text-ink leading-tight">
+                      {c.title}
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-electric">{c.issuer}</div>
+                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.detail}</p>
                   </div>
-                  <div className="mt-6 font-display font-black text-2xl text-ink leading-tight">
-                    {c.title}
-                  </div>
-                  <div className="mt-1 text-sm font-bold text-electric">{c.issuer}</div>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.detail}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="relative mt-6 grid gap-6 md:grid-cols-3 card-deck">
