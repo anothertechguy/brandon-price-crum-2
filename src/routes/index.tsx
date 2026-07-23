@@ -67,7 +67,7 @@ function HomePage() {
             <p className="mt-7 max-w-xl text-lg text-muted-foreground leading-relaxed">
               Brandon Price-Crum is a trial attorney with Serious Injury Law Group,
               standing shoulder-to-shoulder with everyday people going up against big
-              insurance — and winning.
+              insurance —{"\u00a0"} and winning.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
