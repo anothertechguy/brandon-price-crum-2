@@ -1,20 +1,16 @@
+import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-
 import { routeTree } from "./routeTree.gen";
 
-export const getRouter = () =>
-  createRouter({
+export const getRouter = () => {
+  const queryClient = new QueryClient();
+
+  const router = createRouter({
     routeTree,
-    // Matches Vite's `base` so the app works when GitHub Pages serves it from
-    // a `/<repo>/` subpath. Empty on the real domain.
-    basepath: import.meta.env.BASE_URL,
+    context: { queryClient },
     scrollRestoration: true,
-    defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
   });
 
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: ReturnType<typeof getRouter>;
-  }
-}
+  return router;
+};
