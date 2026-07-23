@@ -1,6 +1,17 @@
 import { photos, type PhotoId } from "@/lib/photos";
 
 /**
+ * The generated manifest stores root-absolute paths ("/photos/…"), which is
+ * correct on the real domain but wrong wherever the site is served from a
+ * subpath — GitHub Pages project sites are `/<repo>/`. Vite rewrites the paths
+ * it can see in markup; these live in a data file, so they need the base
+ * applied here. Handles both plain srcs and full srcsets.
+ */
+const base = import.meta.env.BASE_URL;
+const withBase = (paths: string) =>
+  base === "/" ? paths : paths.replaceAll("/photos/", `${base}photos/`);
+
+/**
  * Renders one of the photographs from the generated manifest.
  *
  * AVIF first, then WebP, then JPEG for anything older. `width`/`height` come
@@ -28,11 +39,11 @@ export function Photo({
 
   return (
     <picture>
-      <source type="image/avif" srcSet={photo.avif} sizes={sizes} />
-      <source type="image/webp" srcSet={photo.webp} sizes={sizes} />
+      <source type="image/avif" srcSet={withBase(photo.avif)} sizes={sizes} />
+      <source type="image/webp" srcSet={withBase(photo.webp)} sizes={sizes} />
       <img
-        src={photo.src}
-        srcSet={photo.jpg}
+        src={withBase(photo.src)}
+        srcSet={withBase(photo.jpg)}
         sizes={sizes}
         width={photo.width}
         height={photo.height}
