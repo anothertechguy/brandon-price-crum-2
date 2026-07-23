@@ -1,175 +1,168 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Calendar, Mic, PlayCircle } from "lucide-react";
-import { photos } from "@/lib/photos";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
+
+import { Photo } from "@/components/photo";
 import { SiteFooter, SiteNav } from "@/components/site-nav";
+import { contact, mediaFeatures, pressOutlets, quotes, site } from "@/content/site";
+
+const description =
+  "Press coverage and interviews featuring trial attorney Brandon Price-Crum of Serious Injury Law Group.";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
     meta: [
-      { title: "Media & Press — Brandon Price-Crum" },
-      {
-        name: "description",
-        content:
-          "Recent podcasts, panels, features, and speaking appearances by attorney Brandon Price-Crum.",
-      },
-      { property: "og:title", content: "Brandon Price-Crum — Media & Press" },
-      {
-        property: "og:description",
-        content: "Podcasts, panels, and features with trial attorney Brandon Price-Crum.",
-      },
+      { title: `Media & Press — ${site.formalName}` },
+      { name: "description", content: description },
+      { property: "og:title", content: `${site.formalName} — Media & Press` },
+      { property: "og:description", content: description },
+      { property: "og:url", content: `${__SITE_URL__}/media` },
     ],
+    links: [{ rel: "canonical", href: `${__SITE_URL__}/media` }],
   }),
   component: MediaPage,
 });
-
-const features = [
-  {
-    tag: "Podcast",
-    outlet: "The Legal Leaders Podcast",
-    title: "Building a trial practice with grit and grace",
-    date: "March 2025",
-    img: photos.navySit2,
-  },
-  {
-    tag: "Panel",
-    outlet: "Alabama State University",
-    title: "Access, equity, and the modern courtroom",
-    date: "February 2025",
-    img: photos.navyHead,
-  },
-  {
-    tag: "Feature",
-    outlet: "National Black Lawyers",
-    title: "Top 40 Under 40 — Rising Stars edition",
-    date: "December 2024",
-    img: photos.navySit1,
-  },
-  {
-    tag: "Interview",
-    outlet: "Mid-South Attorneys Journal",
-    title: "Rising Star series: preparation as a superpower",
-    date: "October 2024",
-    img: photos.officeBlue,
-  },
-  {
-    tag: "Keynote",
-    outlet: "FAMU Law Alumni Weekend",
-    title: "What no one tells you about your first ten years",
-    date: "August 2024",
-    img: photos.desk,
-  },
-  {
-    tag: "Article",
-    outlet: "Coming Soon",
-    title: "Brandon's forthcoming book on leadership & legacy",
-    date: "2026",
-    img: photos.blueStanding,
-  },
-];
 
 function MediaPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
 
-      {/* HERO — navy vibe */}
-      <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[oklch(0.94_0.03_255)] to-background" />
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[600px] rounded-full bg-electric/20 blur-[120px] -z-10" />
+      <main id="main">
+        {/* HERO */}
+        <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden">
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[oklch(0.94_0.03_255)] to-background" />
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[600px] rounded-full bg-electric/20 blur-[120px] -z-10" />
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-10 grid gap-14 lg:grid-cols-[1.2fr_1fr] items-end">
-          <div>
-            <div className="eyebrow">Media & Press</div>
-            <h1 className="mt-4 text-mega text-ink text-[clamp(3rem,8vw,7rem)]">
-              On mic.<br />
-              <span className="text-electric">On the record.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-lg text-muted-foreground leading-relaxed">
-              Podcasts, panels, and features spotlighting Brandon's perspective on
-              advocacy, leadership, and the future of trial law.
-            </p>
-          </div>
-          <div className="relative">
-            <div className="absolute -inset-6 gradient-halo blur-2xl opacity-70 -z-10" />
-            <div className="photo-pop aspect-[4/5] max-w-sm ml-auto">
-              <img src={photos.navyHead} alt="" className="h-full w-full object-cover" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30 mix-blend-overlay" />
-              <div className="absolute bottom-4 left-4 right-4 glass-card rounded-2xl px-4 py-3 flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-xl gradient-brand text-white">
-                  <Mic className="h-4 w-4" />
-                </div>
-                <div className="leading-tight">
-                  <div className="font-display font-black text-ink text-sm">Available for interviews</div>
-                  <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                    Press · Podcasts · Panels
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURED */}
-      <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-24">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <article
-              key={f.title}
-              className="group relative overflow-hidden rounded-3xl bg-white border border-border shadow-[0_20px_50px_-30px_rgba(30,64,175,0.35)]"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <img
-                  src={f.img}
-                  alt=""
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-                <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] font-bold text-electric">
-                  {f.tag}
-                </div>
-                <div className="absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-electric group-hover:scale-110 transition-transform">
-                  <PlayCircle className="h-5 w-5" />
-                </div>
-                <div className="absolute inset-x-6 bottom-6 text-white">
-                  <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-white/80">
-                    <Calendar className="h-3 w-3" /> {f.date}
-                  </div>
-                  <div className="mt-2 font-display font-black text-xl leading-tight">{f.title}</div>
-                  <div className="mt-1 text-sm text-white/70">{f.outlet}</div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* BLOG TEASER */}
-      <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-24">
-        <div className="rounded-[2rem] border border-border bg-white p-10 lg:p-14 shadow-[0_30px_80px_-40px_rgba(30,64,175,0.4)]">
-          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
+          <div className="mx-auto max-w-7xl px-5 lg:px-10 grid gap-14 lg:grid-cols-[1.2fr_1fr] items-end">
             <div>
-              <div className="eyebrow">Coming Soon</div>
-              <h2 className="mt-3 font-display font-black text-4xl lg:text-5xl text-ink leading-tight">
-                The blog is on its way.
-              </h2>
-              <p className="mt-5 text-lg text-muted-foreground max-w-xl">
-                Short-form essays on cases, leadership, and the moments that shape a
-                career. Drop your email and be the first to read.
+              <div className="eyebrow">Media &amp; press</div>
+              <h1 className="mt-4 text-mega text-ink text-[clamp(2.6rem,6.4vw,5rem)]">
+                On the <span className="text-electric">record.</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-lg text-muted-foreground leading-relaxed">
+                Interviews and coverage on civil rights work, representing families after
+                catastrophic injury, and making the legal process easier to reach.
               </p>
-              <Link to="/contact" className="btn-primary mt-8">
-                Notify Me <ArrowUpRight className="h-4 w-4" />
-              </Link>
             </div>
-            <div className="relative">
+            {/* Capped, or the portrait is so much taller than the heading
+                beside it that the row centres into a band of empty white. */}
+            <div className="relative w-full max-w-[20rem] justify-self-center lg:justify-self-end">
               <div className="absolute -inset-6 gradient-halo blur-2xl opacity-70 -z-10" />
-              <div className="photo-pop aspect-[4/5] max-w-xs ml-auto">
-                <img src={photos.grayLaugh} alt="" className="h-full w-full object-cover" />
+              <div className="photo-pop aspect-[4/5]">
+                <Photo id="navy-headshot" priority sizes="(min-width: 1024px) 20rem, 100vw" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30 mix-blend-overlay" />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* FEATURES — only items with a checkable source */}
+        <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-24">
+          <div className="grid gap-8 md:grid-cols-2">
+            {mediaFeatures.map((f) => (
+              <article
+                key={f.title}
+                className="group flex flex-col overflow-hidden rounded-3xl bg-white border border-border shadow-[0_20px_50px_-30px_rgba(30,64,175,0.35)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Photo
+                    id={f.photo}
+                    alt=""
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+                  <div className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] font-bold text-electric">
+                    {f.kind}
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col p-8">
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                    {f.outlet} · {f.date}
+                  </div>
+                  <h2 className="mt-3 font-display font-black text-2xl text-ink leading-tight">
+                    {f.title}
+                  </h2>
+                  <p className="mt-3 flex-1 text-muted-foreground leading-relaxed">{f.dek}</p>
+                  <a
+                    href={f.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-electric hover:gap-3 transition-all"
+                  >
+                    Read the piece <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* OUTLET WALL */}
+        <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-24">
+          <div className="rounded-[2rem] border border-border bg-white p-10 lg:p-14">
+            <div className="eyebrow">As featured in</div>
+            <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {pressOutlets.map((o) => (
+                <li key={o.name} className="border-l-2 border-electric/40 pl-4">
+                  <div className="font-display font-black text-lg text-ink leading-tight">
+                    {o.name}
+                  </div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground mt-1">
+                    {o.note}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {/* Outlets are set as wordmarks rather than logos: no marks were
+                licensed, and reproducing a broadcaster's real logo without
+                permission is its own problem. */}
+          </div>
+        </section>
+
+        {/* QUOTE */}
+        <section className="mx-auto max-w-5xl px-5 lg:px-10 pb-24 text-center">
+          <blockquote className="font-display font-black text-ink text-[clamp(1.4rem,3.2vw,2.4rem)] leading-[1.15] tracking-tight">
+            &ldquo;{quotes.stillTheFight.text}&rdquo;
+          </blockquote>
+          <div className="mt-6 text-sm uppercase tracking-[0.24em] text-muted-foreground">
+            {site.name} — {quotes.stillTheFight.source}, {quotes.stillTheFight.year}
+          </div>
+        </section>
+
+        {/* PRESS CONTACT */}
+        <section className="mx-auto max-w-7xl px-5 lg:px-10 pb-12">
+          <div className="relative overflow-hidden rounded-[2rem] gradient-brand p-10 lg:p-14 text-white">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.3),transparent_50%)]" />
+            <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
+              <div>
+                <div className="eyebrow !text-white/80">Press inquiries</div>
+                <h2 className="mt-3 font-display font-black text-3xl lg:text-4xl">
+                  Working on a story?
+                </h2>
+                <p className="mt-4 max-w-xl text-white/85">
+                  Reach the office directly for interview requests, background, or comment.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 lg:items-end">
+                <a
+                  href={contact.phoneHref}
+                  className="btn-ghost !bg-white !text-ink hover:!text-electric"
+                >
+                  <Phone className="h-4 w-4" /> {contact.phone}
+                </a>
+                <a
+                  href={contact.emailHref}
+                  className="btn-ghost !border-white/50 !text-white hover:!bg-white/10"
+                >
+                  <Mail className="h-4 w-4" /> {contact.email}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <SiteFooter />
     </div>

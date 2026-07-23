@@ -2,11 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 
+import { contact, legal, site, socials } from "@/content/site";
+
 const links = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About Me" },
+  { to: "/about", label: "About" },
   { to: "/media", label: "Media" },
-  { to: "/contact", label: "Contact Me" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {
@@ -34,8 +36,8 @@ export function SiteNav() {
             BPC
           </span>
           <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-black text-[15px] tracking-tight text-ink">
-              BRANDON PRICE-CRUM
+            <span className="font-display font-black text-[15px] tracking-tight text-ink uppercase">
+              {site.name}
             </span>
             <span className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mt-1">
               Attorney at Law
@@ -58,13 +60,16 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link to="/contact" className="btn-primary hidden md:inline-flex">
-            <Phone className="h-3.5 w-3.5" /> Book Consult
-          </Link>
+          {/* A phone number the reader can actually dial beats a button that
+              only scrolls them to another form. */}
+          <a href={contact.phoneHref} className="btn-primary hidden md:inline-flex">
+            <Phone className="h-3.5 w-3.5" /> {contact.phone}
+          </a>
           <button
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden grid h-11 w-11 place-items-center rounded-full border border-border bg-white"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -86,9 +91,9 @@ export function SiteNav() {
                 {l.label}
               </Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="btn-primary mt-3">
-              <Phone className="h-3.5 w-3.5" /> Book Consult
-            </Link>
+            <a href={contact.phoneHref} className="btn-primary mt-3">
+              <Phone className="h-3.5 w-3.5" /> {contact.phone}
+            </a>
           </nav>
         </div>
       )}
@@ -107,39 +112,72 @@ export function SiteFooter() {
               BPC
             </span>
             <div className="leading-none">
-              <div className="font-display font-black text-lg">BRANDON PRICE-CRUM</div>
+              <div className="font-display font-black text-lg uppercase">{site.name}</div>
               <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 mt-1">
-                Attorney · Advocate · Author
+                Attorney · Advocate · Adjunct Instructor
               </div>
             </div>
           </div>
-          <p className="mt-6 max-w-md text-sm text-white/70 leading-relaxed">
-            A trial attorney with Serious Injury Law Group building a legacy of relentless
-            advocacy for everyday people going up against big insurance.
-          </p>
+          <p className="mt-6 max-w-md text-sm text-white/70 leading-relaxed">{site.description}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-electric-soft transition-colors"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
         <div>
           <div className="eyebrow !text-white/60">Explore</div>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li><Link to="/" className="hover:text-electric-soft">Home</Link></li>
-            <li><Link to="/about" className="hover:text-electric-soft">About Me</Link></li>
-            <li><Link to="/media" className="hover:text-electric-soft">Media</Link></li>
-            <li><Link to="/contact" className="hover:text-electric-soft">Contact Me</Link></li>
+            {links.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="hover:text-electric-soft transition-colors">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
+
         <div>
           <div className="eyebrow !text-white/60">Contact</div>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li>Serious Injury Law Group</li>
-            <li>Birmingham, Alabama</li>
-            <li>hello@brandonpricecrum.com</li>
+            <li>
+              <a href={contact.phoneHref} className="hover:text-electric-soft transition-colors">
+                {contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={contact.emailHref} className="hover:text-electric-soft transition-colors">
+                {contact.email}
+              </a>
+            </li>
+            <li className="pt-2 text-white/60">{contact.office.label}</li>
+            <li className="text-white/60">{contact.office.street}</li>
+            <li className="text-white/60">
+              {contact.office.city}, {contact.office.state} {contact.office.zip}
+            </li>
           </ul>
         </div>
       </div>
+
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-white/50">
-          <div>© {new Date().getFullYear()} Brandon Price-Crum, Esq. All rights reserved.</div>
-          <div className="uppercase tracking-[0.28em]">Attorney Advertising</div>
+        <div className="mx-auto max-w-7xl px-5 lg:px-10 py-8 space-y-3 text-xs leading-relaxed text-white/50">
+          <p className="uppercase tracking-[0.28em] text-white/70">{legal.advertising}</p>
+          <p className="max-w-4xl">{legal.notice}</p>
+          <p className="max-w-4xl">{legal.results}</p>
+          <p className="pt-2">
+            © {__BUILD_YEAR__} {site.formalName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

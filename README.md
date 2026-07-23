@@ -1,29 +1,66 @@
-# Welcome to your Lovable project
+# Brandon Price-Crum, Esq.
 
-This project was built with [Lovable](https://lovable.dev).
+Marketing site for a trial attorney and partner with Serious Injury Law Group,
+practising in Alabama and Georgia.
 
-## Build with Lovable
+Every page is prerendered to static HTML at build time, so the deployed site is
+plain files — no server process, no runtime data fetching, and no third-party
+requests at all (fonts and photographs are served from this repo).
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Content is sourced, not written
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+An attorney's website is legal advertising, and unverifiable statements about
+results, experience or credentials are the category most likely to draw a bar
+complaint. So:
 
-## Development
+- **[`src/content/site.ts`](src/content/site.ts) is the single source of truth
+  for every word on the site.** Pages import from it; they do not hard-code copy.
+- **[`CONTENT-SOURCES.md`](CONTENT-SOURCES.md) maps every claim to a source.**
+  If a fact is not in that file, it does not go on the site.
+- Anything awaiting client confirmation is marked `UNVERIFIED:` in a comment
+  rather than quietly published.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+There are deliberately no figures for money recovered, cases won, or years in
+practice anywhere on this site.
+
+## Develop
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+`predev` regenerates the photographs first, so the first run takes a moment.
+
+| Command             | Does                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Dev server on http://localhost:5173 (`PORT` overrides) |
+| `npm run build`     | Regenerates photos, then prerenders every route        |
+| `npm run preview`   | Serves the production build                            |
+| `npm run photos`    | Rebuilds `public/photos/` + `src/lib/photos.ts`        |
+| `npm run typecheck` | `tsc --noEmit`                                         |
+| `npm run lint`      | ESLint                                                 |
+
+## Photographs
+
+Originals live in `assets/photos/` and never ship. `npm run photos` generates
+responsive AVIF/WebP/JPEG derivatives into `public/photos/` plus a typed
+manifest at `src/lib/photos.ts` carrying dimensions, alt text, a focal point and
+an inline blurred placeholder.
+
+To add or replace one: drop the `.jpg` into `assets/photos/`, add an entry to
+`META` in [`scripts/build-photos.mjs`](scripts/build-photos.mjs) (alt text is
+required — the script fails without it), and re-run `npm run photos`.
+
+## Deploying to a subpath
+
+GitHub Pages serves project repos from `/<repo>/`. Both variables stay unset for
+production on the real domain:
+
+```sh
+BASE_PATH=/brandon-price-crum-2/ SITE_URL=https://anothertechguy.github.io/brandon-price-crum-2 npm run build
 ```
 
 ## Built with
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+TanStack Start · React · Tailwind CSS · TypeScript · Vite
